@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d"><title>ZERO BOOK ENGINE</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif;color:#172033;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0}.top{background:#14213d;color:white;padding:22px 16px}.top h1{font-size:22px;margin:0 0 6px}.top p{margin:0;color:#d8e1f0;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}.card{background:white;border:1px solid #e1e6ef;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #1020400a}
+h2{font-size:17px;margin:0 0 12px}label{display:block;font-size:13px;margin:10px 0 5px;color:#46536a}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd4e1;border-radius:9px;font:inherit;background:white}
+button{border:0;border-radius:9px;background:#2457d6;color:white;padding:12px 16px;font:inherit;font-weight:650;margin-top:10px;cursor:pointer}
+button.secondary{background:#e9eefb;color:#18366f}button:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#68758b;font-size:12px}.result{border-top:1px solid #e8edf4;padding:10px 0;font-size:13px}.pill{display:inline-block;background:#eef2fa;padding:3px 8px;border-radius:20px;font-size:11px}
+#msg{white-space:pre-wrap;font-size:13px;color:#2457d6}.warn{background:#fff8e7;border:1px solid #f2dfad;padding:10px;border-radius:9px;font-size:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="top"><h1>ZERO BOOK ENGINE</h1><p>د څو ژبو کتابونو د څېړنې او تولید مدیریت</p></header>
+<main>
+<div class="warn">دا د انجن د پیل نسخه ده. د API پته باید د فعال Backend له URL سره بدله شي. د عامه کارونې لپاره لا امنیت، ډیټابېس او د PDF جوړولو بهیر ته اړتیا ده.</div>
+<section class="card">
+<h2>۱ ـ د څېړنې سرچینې ومومئ</h2>
+<label>د موضوع یا کلیمې نوم</label><input id="query" placeholder="مثلاً: د مصنوعي ځیرکتیا اغېزې">
+<button onclick="searchResearch()">علمي سرچینې ولټوه</button><div id="research"></div>
+</section>
+<section class="card">
+<h2>۲ ـ نوی کتاب جوړ کړئ</h2>
+<label>د کتاب عنوان</label><input id="title" placeholder="د کتاب عنوان">
+<label>د کتاب موضوع</label><textarea id="topic" rows="3" placeholder="د کتاب موخه او د محتوا تشریح"></textarea>
+<div class="row"><div><label>ژبه</label><select id="language"><option value="ps">پښتو</option><option value="fa">دري</option><option value="en">English</option></select></div>
+<div><label>هدف مخونه</label><select id="pages"><option>150</option><option>175</option><option>200</option></select></div></div>
+<label>لوستونکي</label><input id="audience" value="عمومي لوستونکي">
+<button onclick="createBook()">د کتاب پروژه جوړه کړه</button><div id="project"></div>
+</section>
+<section class="card"><h2>۳ ـ د کتابونو مدیریت</h2><button class="secondary" onclick="loadProjects()">کتابونه تازه کړه</button><div id="projects"></div></section>
+<p id="msg"></p>
+</main>
+<script>
+const API = localStorage.getItem("zbe_api") || "http://localhost:8000";
+async function call(path,opts={}){const r=await fetch(API+path,{headers:{"Content-Type":"application/json"},...opts});const d=await r.json();if(!r.ok)throw new Error(d.detail||"API error");return d}
+async function searchResearch(){const q=document.getElementById("query").value.trim();if(!q)return alert("موضوع ولیکئ");const box=document.getElementById("research");box.textContent="پلټنه روانه ده...";try{const d=await call("/discover?q="+encodeURIComponent(q));box.innerHTML=d.results.map(x=>`<div class="result"><b>${esc(x.title)}</b><br><span class="muted">${esc(x.authors.join(", "))} · ${x.year||"نېټه نشته"} · ${x.source}</span><br>${x.doi?`<a href="${esc(x.doi)}" target="_blank" rel="noopener">DOI / سرچینه</a>`:""}</div>`).join("")||"پایله ونه موندل شوه";if(d.warnings.length)box.innerHTML+="<p class=muted>ځینې سرچینې ځواب ورنه کړ.</p>"}catch(e){box.textContent="ستونزه: "+e.message}}
+async function createBook(){try{const d=await call("/projects",{method:"POST",body:JSON.stringify({title:title.value,topic:topic.value,language:language.value,target_pages:+pages.value,audience:audience.value})});project.innerHTML=`<div class=result>پروژه جوړه شوه: <b>${d.id}</b> <span class=pill>${d.status}</span><br><button onclick="draft('${d.id}')">د فصلونو طرحه تولید کړه</button></div>`;loadProjects()}catch(e){alert(e.message)}}
+async function draft(id){try{const d=await call(`/projects/${id}/draft`,{method:"POST"});alert("طرحې ترلاسه شوې:\n"+d.chapters.join("\n"))}catch(e){alert(e.message)}}
+async function loadProjects(){try{const a=await call("/projects");projects.innerHTML=a.map(p=>`<div class=result><b>${esc(p.title)}</b><br><span class=muted>${p.language} · ${p.target_pages} مخونه · ${p.status} · منظوري: ${p.approval}</span><br><button class=secondary onclick="approval('${p.id}',true)">منظورول</button> <button class=secondary onclick="approval('${p.id}',false)">اصلاح ته لېږل</button></div>`).join("")||"تر اوسه پروژه نشته"}catch(e){projects.textContent="API سره اړیکه نشته: "+e.message}}
+async function approval(id,ok){const note=prompt("د ارزونې یادښت (اختیاري):")||"";try{await call(`/projects/${id}/approval`,{method:"POST",body:JSON.stringify({approved:ok,reviewer_note:note})});loadProjects()}catch(e){alert(e.message)}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script></body></html>
