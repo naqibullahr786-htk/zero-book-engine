@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERO BOOK ENGINE</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--accent:#2457c5;--line:#e5e9f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;line-height:1.7}
+header{background:#14213d;color:white;padding:22px 16px}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d8e2f5}
+main{max-width:900px;margin:18px auto;padding:0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #1720330a}
+h2{font-size:19px;margin:0 0 10px}label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfd6e2;border-radius:10px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:white;font:inherit;font-weight:700;margin:8px 4px 0 0;cursor:pointer}button.secondary{background:#e9eef9;color:#1c397a}button:disabled{opacity:.55}
+small,.muted{color:var(--muted)}.status{padding:10px;background:#eef4ff;border-radius:9px;margin-top:10px;white-space:pre-wrap}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border:0}.item a{color:var(--accent);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+#output{white-space:pre-wrap}.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{header,.no-print,button{display:none!important}body{background:white}.card{border:0;box-shadow:none}main{max-width:none;margin:0;padding:0}#bookOutput{display:block!important}}
+</style>
+</head>
+<body>
+<header><h1>ZERO BOOK ENGINE</h1><p>د کتابونو کشف، څېړنه، جوړښت او PDF — پښتو، دري، English</p></header>
+<main>
+<section class="card">
+<h2>۱. د کتاب پروژه</h2>
+<div class="grid">
+<div><label for="lang">د کتاب ژبه</label><select id="lang"><option value="ps">پښتو</option><option value="fa">دري</option><option value="en">English</option></select></div>
+<div><label for="pages">هدف مخونه</label><select id="pages"><option>150</option><option selected>180</option><option>200</option></select></div>
+</div>
+<label for="topic">د کتاب موضوع</label><input id="topic" placeholder="لکه: د افغانستان د اوبو مدیریت">
+<label for="audience">لوستونکي او موخه</label><input id="audience" placeholder="لکه: محصلین، څېړونکي او عام لوستونکي">
+<button id="discover">د علمي سرچینو کشف</button>
+<button class="secondary" id="outline">د کتاب جوړښت جوړول</button>
+<div id="status" class="status">د پیل لپاره د کتاب موضوع ولیکئ.</div>
+</section>
+<section class="card">
+<h2>۲. کشف شوې علمي سرچینې</h2><div id="sources" class="muted">تر اوسه سرچینې نه دي لټول شوې.</div>
+</section>
+<section class="card" id="bookOutput">
+<h2>۳. د کتاب مسوده</h2><div id="output" class="muted">د کتاب جوړښت به دلته ښکاره شي.</div>
+<div class="no-print"><button id="save" class="secondary">پروژه په همدې موبایل کې خوندي کړه</button><button id="pdf">PDF / چاپ</button></div>
+</section>
+<section class="card no-print">
+<h2>۴. د کیفیت منظوري</h2>
+<p>تر خپرولو مخکې دا موارد په لاس وڅېړئ:</p>
+<label><input type="checkbox" class="qa"> د سرچینو اصليت او اعتبار تایید شو</label>
+<label><input type="checkbox" class="qa"> د نقل قولونو او حوالو دقت وکتل شو</label>
+<label><input type="checkbox" class="qa"> ژبه، املا او ژباړه وکتل شوه</label>
+<label><input type="checkbox" class="qa"> د محتوا تکرار او ناسم معلومات وڅېړل شول</label>
+<button id="approve" class="secondary">د کیفیت منظوري ثبت کړه</button>
+<div id="approval" class="muted"></div>
+</section>
+<section class="card no-print">
+<small><b>د نسخې محدودیت:</b> دا وړیا Static نسخه علمي metadata لټوي او د کتاب پلان جوړوي. دا لا د AI بشپړ کتاب‌لیکنه، د ۱۵۰–۲۰۰ مخونو تضمین، اتومات خپرونه یا د سرچینو د کیفیت تصدیق نه کوي. د PDF لپاره د براوزر Print → Save as PDF وکاروئ. د سرچینو لټون د OpenAlex عامه API ته اړتیا لري.</small>
+</section>
+</main><footer>ZERO BOOK ENGINE · Mobile Web Edition</footer>
+<script>
+const $=id=>document.getElementById(id);
+let found=[];
+const templates={
+ ps:["سریزه","د موضوع پېژندنه او بنسټیز مفاهیم","تاریخي شالید او پرمختګ","اوسنی وضعیت او شواهد","اصلي ستونزې او ژور تحلیل","نړیوالې تجربې او مقایسه","حللارې او عملي سپارښتنې","پایله","ماخذونه او ضمیمې"],
+ fa:["مقدمه","معرفی موضوع و مفاهیم بنیادی","پیشینه تاریخی و روند تحول","وضعیت کنونی و شواهد","چالش‌ها و تحلیل عمیق","تجربه‌های جهانی و مقایسه","راهکارها و پیشنهادهای عملی","نتیجه‌گیری","منابع و ضمایم"],
+ en:["Introduction","Topic overview and core concepts","Historical background and development","Current situation and evidence","Key challenges and in-depth analysis","International experience and comparison","Solutions and practical recommendations","Conclusion","References and appendices"]
+};
+$("discover").onclick=async()=>{
+ const q=$("topic").value.trim();if(!q){$("status").textContent="مهرباني وکړئ موضوع ولیکئ.";return}
+ $("discover").disabled=true;$("status").textContent="علمي سرچینې لټول کېږي…";
+ try{
+ const u="https://api.openalex.org/works?search="+encodeURIComponent(q)+"&per-page=15&sort=relevance_score:desc";
+ const r=await fetch(u);if(!r.ok)throw Error("API response "+r.status);
+ const j=await r.json();found=j.results||[];
+ $("sources").innerHTML=found.length?found.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.title||"Untitled")}</b><br><small>${x.publication_year||"کال نامعلوم"} · ${(x.authorships||[]).slice(0,3).map(a=>a.author?.display_name||"").join(", ")}</small><br>${x.doi?`<a href="${esc(x.doi)}" target="_blank" rel="noopener">DOI</a>`:""} <a href="${esc(x.id||"#")}" target="_blank" rel="noopener">OpenAlex record</a></div>`).join(""):"هیڅ پایله ونه موندل شوه.";
+ $("status").textContent="پایله: "+found.length+" علمي ریکارډونه. دا یوازې metadata دي؛ اصلي متن او اعتبار یې جلا تایید کړئ.";
+ }catch(e){$("status").textContent="د سرچینو لټون ناکام شو. انټرنېټ وګورئ او بیا هڅه وکړئ. ("+e.message+")"}
+ $("discover").disabled=false;
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("outline").onclick=()=>{
+ const q=$("topic").value.trim();if(!q){$("status").textContent="لومړی موضوع ولیکئ.";return}
+ const lang=$("lang").value, chapters=templates[lang], pages=Number($("pages").value), audience=$("audience").value||"عمومي لوستونکي";
+ const per=Math.floor((pages-20)/chapters.length);
+ const title=lang==="en"?"Book project: ":lang==="fa"?"پروژه کتاب: ":"د کتاب پروژه: ";
+ let t=title+q+"\n"+(lang==="en"?"Target length: ":lang==="fa"?"حجم هدف: ":"هدف مخونه: ")+pages+"\n"+(lang==="en"?"Audience: ":lang==="fa"?"مخاطبان: ":"لوستونکي: ")+audience+"\n\n";
+ chapters.forEach((c,i)=>t+=(lang==="en"?"Chapter ":"فصل ")+(i+1)+": "+c+" — نږدې "+per+" مخونه\n");
+ t+="\nد څېړنې دندې:\n• د هر فصل لپاره معتبرې سرچینې راټولې کړئ.\n• ادعاوې له لږ تر لږه دوو خپلواکو سرچینو سره پرتله کړئ.\n• حوالې او کتاب‌لیک په یوه ثابت معیار برابر کړئ.\n• د ژبې او علمي کیفیت انساني ارزونه وکړئ.\n";
+ $("output").textContent=t;$("status").textContent="د کتاب لومړنی جوړښت جوړ شو. دا پلان دی، بشپړ کتاب نه دی.";
+};
+$("save").onclick=()=>{localStorage.setItem("zbe_project",JSON.stringify({topic:$("topic").value,lang:$("lang").value,pages:$("pages").value,audience:$("audience").value,output:$("output").textContent}));$("status").textContent="پروژه په همدې براوزر کې خوندي شوه."};
+$("pdf").onclick=()=>window.print();
+$("approve").onclick=()=>{const all=[...document.querySelectorAll(".qa")].every(x=>x.checked);$("approval").textContent=all?"ټولې ارزونې نښه شوې؛ دا یوازې ستاسو داخلي منظوري ده، خپرونه نه ترسره کوي.":"مهرباني وکړئ د کیفیت ټول موارد وارزوئ."};
+try{const p=JSON.parse(localStorage.getItem("zbe_project")||"null");if(p){$("topic").value=p.topic||"";$("lang").value=p.lang||"ps";$("pages").value=p.pages||"180";$("audience").value=p.audience||"";$("output").textContent=p.output||""}}catch(e){}
+</script>
+</body></html>
