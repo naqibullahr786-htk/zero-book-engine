@@ -2,37 +2,26 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZERO BOOK ENGINE — Book Builder</title>
+<title>ZERO BOOK ENGINE</title>
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#657084;--blue:#2457c5;--line:#e1e6ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;line-height:1.8}
-header{background:#14213d;color:#fff;padding:20px 15px}header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#dbe5f5}
-main{max-width:980px;margin:16px auto;padding:0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:13px 0}
-h2{font-size:19px;margin:0 0 10px}h3{font-size:17px;margin:8px 0}
-label{display:block;font-weight:650;margin:9px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd4e2;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
-textarea{min-height:170px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#fff;font:inherit;font-weight:700;margin:7px 4px 0 0}
-button.secondary{background:#e9eef9;color:#1c397a}button:disabled{opacity:.5}
-.status{background:#edf3ff;border-radius:9px;padding:10px;margin-top:10px;white-space:pre-wrap}
-.muted,small{color:var(--muted)}.item{border-top:1px solid var(--line);padding:9px 0}.item a{overflow-wrap:anywhere;color:var(--blue)}
-.chapter{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fcfdff}
-.chapter textarea{min-height:220px}.hidden{display:none}.toolbar{display:flex;flex-wrap:wrap;gap:5px}
-#bookPrint{display:none}.count{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-@media print{
- body{background:white;color:#111;font-size:11pt}header,.no-print,button{display:none!important}
- main{max-width:none;margin:0;padding:0}.card{border:0;box-shadow:none;padding:0;margin:0 0 15px}
- #bookPrint{display:block!important}.screenOnly{display:none!important}
- .chapter{border:0;border-radius:0;padding:0;margin:0 0 20px;break-before:page}
- .chapter textarea{display:none}.chapter .printText{display:block!important;white-space:pre-wrap}
- h1,h2,h3{break-after:avoid}
-}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--accent:#2457c5;--line:#e5e9f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;line-height:1.7}
+header{background:#14213d;color:white;padding:22px 16px}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d8e2f5}
+main{max-width:900px;margin:18px auto;padding:0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #1720330a}
+h2{font-size:19px;margin:0 0 10px}label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfd6e2;border-radius:10px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:white;font:inherit;font-weight:700;margin:8px 4px 0 0;cursor:pointer}button.secondary{background:#e9eef9;color:#1c397a}button:disabled{opacity:.55}
+small,.muted{color:var(--muted)}.status{padding:10px;background:#eef4ff;border-radius:9px;margin-top:10px;white-space:pre-wrap}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border:0}.item a{color:var(--accent);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+#output{white-space:pre-wrap}.chapter{border-top:1px solid var(--line);padding:12px 0}.chapter textarea{min-height:180px;direction:auto}.chapter h3{margin:4px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{header,.no-print,button{display:none!important}body{background:white}.card{border:0;box-shadow:none}main{max-width:none;margin:0;padding:0}}
 </style>
 </head>
 <body>
-<header><h1>ZERO BOOK ENGINE</h1><p>د کتاب څېړنه، فصل په فصل لیکنه، خوندي کول او PDF چاپ — پښتو، دري، English</p></header>
+<header><h1>ZERO BOOK ENGINE</h1><p>د کتابونو کشف، څېړنه او د AI په مرسته لیکنه — پښتو، دري، English</p></header>
 <main>
-<section class="card no-print">
+<section class="card">
 <h2>۱. د کتاب پروژه</h2>
 <div class="grid">
 <div><label for="lang">د کتاب ژبه</label><select id="lang"><option value="ps">پښتو</option><option value="fa">دري</option><option value="en">English</option></select></div>
@@ -40,151 +29,84 @@ button.secondary{background:#e9eef9;color:#1c397a}button:disabled{opacity:.5}
 </div>
 <label for="topic">د کتاب موضوع</label><input id="topic" placeholder="لکه: د افغانستان د اوبو مدیریت">
 <label for="audience">لوستونکي او موخه</label><input id="audience" placeholder="لکه: محصلین، څېړونکي او عام لوستونکي">
-<div class="toolbar">
 <button id="discover">د علمي سرچینو کشف</button>
 <button class="secondary" id="outline">د کتاب جوړښت جوړول</button>
-<button class="secondary" id="restore">خوندي شوې پروژه بېرته پرانیستل</button>
-</div>
-<div id="status" class="status">موضوع ولیکئ، بیا د کتاب جوړښت جوړ کړئ. معلومات په همدې موبایل کې په همدې براوزر کې ساتل کېږي.</div>
+<div id="status" class="status">د پیل لپاره د کتاب موضوع ولیکئ.</div>
 </section>
-
-<section class="card no-print">
+<section class="card">
 <h2>۲. کشف شوې علمي سرچینې</h2><div id="sources" class="muted">تر اوسه سرچینې نه دي لټول شوې.</div>
 </section>
-
-<section class="card no-print">
-<h2>۳. د کتاب عمومي برخې</h2>
-<label for="abstract">لنډیز / Abstract</label><textarea id="abstract" placeholder="د کتاب موخه، پوښتنې، میتود او مهمې پایلې ولیکئ..."></textarea>
-<label for="intro">سریزه او د څېړنې میتود</label><textarea id="intro" placeholder="د موضوع شالید، اهمیت، موخې، پوښتنې، حدود او میتود..."></textarea>
-<div class="grid">
-<div><label for="author">د لیکوال نوم</label><input id="author" placeholder="د لیکوال نوم"></div>
-<div><label for="date">د خپرېدو کال</label><input id="date" placeholder="۲۰۲۶"></div>
-</div>
+<section class="card">
+<h2>۳. د AI په مرسته د فصل لیکل</h2>
+<p class="muted">فصل په جلا توګه تولیدېږي. متن وروسته سمولای او په همدې موبایل کې ساتلای شئ. د AI ځوابونه باید له معتبرو سرچینو سره وکتل شي.</p>
+<label for="workerUrl">د Cloudflare Worker پته</label><input id="workerUrl" inputmode="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+<label for="chapterTitle">د فصل سرلیک</label><input id="chapterTitle" placeholder="د فصل نوم ولیکئ">
+<label for="chapterNotes">ځانګړې لارښوونې (اختیاري)</label><textarea id="chapterNotes" rows="3" placeholder="د فصل مهم اړخونه، جغرافیه، وخت یا ځانګړې پوښتنې"></textarea>
+<button id="generate">دا فصل د AI په مرسته ولیکه</button>
+<div id="aiStatus" class="status">د Worker پته او د فصل سرلیک ولیکئ.</div>
+<label for="chapterText">د تولید شوي فصل متن (د سمون وړ)</label><textarea id="chapterText" rows="14" placeholder="د AI متن به دلته راشي؛ تاسو یې هم سمولای شئ."></textarea>
+<button id="saveChapter" class="secondary">فصل په موبایل کې خوندي کړه</button>
+<button id="exportText" class="secondary">متن کاپي کړه</button>
 </section>
-
-<section class="card" id="bookArea">
-<div class="screenOnly">
-<h2>۴. د فصلونو مسوده</h2>
-<p class="muted">د هر فصل متن په جلا برخه کې ولیکئ یا له خپل AI لیکوال څخه یې ترلاسه او دلته یې دننه کړئ. هر بدلون په اوتومات ډول په همدې براوزر کې خوندي کېږي.</p>
-<div id="outlineView" class="muted">لومړی د کتاب جوړښت جوړ کړئ.</div>
-<div id="chapters"></div>
-<label for="conclusion">عمومي پایله او سپارښتنې</label><textarea id="conclusion" placeholder="د ټولو فصلونو پر بنسټ پایله او عملي سپارښتنې..."></textarea>
-<label for="references">ماخذونه او حوالې</label><textarea id="references" placeholder="کتابونه، علمي مقالې، راپورونه، DOI او د لاسرسي نېټه..."></textarea>
-<div class="count" id="wordCount">د متن اټکلي شمېر: ۰ کلمې</div>
-<div class="toolbar">
-<button id="save">همدا اوس په موبایل کې خوندي کړه</button>
-<button id="pdf">PDF / چاپ</button>
-<button class="secondary" id="backup">د پروژې بیک‌اپ فایل ښکته کړه</button>
-</div>
-</div>
-<div id="bookPrint">
-<h1 id="printTitle"></h1><p id="printMeta"></p>
-<h2>لنډیز</h2><div id="pAbstract"></div>
-<h2>سریزه او د څېړنې میتود</h2><div id="pIntro"></div>
-<div id="printChapters"></div>
-<h2>عمومي پایله او سپارښتنې</h2><div id="pConclusion"></div>
-<h2>ماخذونه او حوالې</h2><div id="pReferences"></div>
-</div>
+<section class="card">
+<h2>۴. د کتاب مسوده او PDF</h2><div id="output" class="muted">د کتاب جوړښت به دلته ښکاره شي.</div>
+<div class="no-print"><button id="save" class="secondary">د پروژې معلومات خوندي کړه</button><button id="pdf">PDF / چاپ</button><button id="backup" class="secondary">JSON بیک‌اپ</button></div>
 </section>
-
 <section class="card no-print">
 <h2>۵. د کیفیت منظوري</h2>
+<p>تر خپرولو مخکې دا موارد په لاس وڅېړئ:</p>
 <label><input type="checkbox" class="qa"> د سرچینو اصليت او اعتبار تایید شو</label>
-<label><input type="checkbox" class="qa"> حوالې او نقل قولونه وکتل شول</label>
+<label><input type="checkbox" class="qa"> د نقل قولونو او حوالو دقت وکتل شو</label>
 <label><input type="checkbox" class="qa"> ژبه، املا او ژباړه وکتل شوه</label>
-<label><input type="checkbox" class="qa"> تکرار، ناسم معلومات او علمي نیمګړتیاوې وڅېړل شوې</label>
+<label><input type="checkbox" class="qa"> د محتوا تکرار او ناسم معلومات وڅېړل شول</label>
 <button id="approve" class="secondary">د کیفیت منظوري ثبت کړه</button>
 <div id="approval" class="muted"></div>
 </section>
-
 <section class="card no-print">
-<small><b>مهم وضاحت:</b> دا د موبایل لپاره د کتاب د تنظیم او مسودې جوړولو وسیله ده. دا نسخه د AI په مرسته پخپله ۱۵۰–۲۰۰ مخونه نه لیکي؛ د فصلونو متن باید ولیکل شي یا له AI څخه ترلاسه او دلته داخل شي. د ۱۵۰–۲۰۰ مخونو شمېر د متن، فونټ او چاپ له تنظیماتو سره بدلېږي. د براوزر معلومات یوازې په همدې موبایل/براوزر کې ساتل کېږي؛ د براوزر معلومات پاکول یې له منځه وړلی شي، نو بیک‌اپ هم ښکته کړئ.</small>
+<small><b>یادونه:</b> دا نسخه د OpenAlex له لارې علمي ریکارډونه لټوي او د Cloudflare Workers AI په وسیله د غوښتل شوي فصل مسوده جوړوي. د ۱۵۰–۲۰۰ مخونو بشپړ کتاب په یوه کلیک نه تضمینوي؛ فصلونه جلا تولید او بیاکتنه غواړي. د AI ځوابونه ممکن تېروتنې ولري. د Workers AI استعمال د Cloudflare د حساب د وړیا/استعمالي محدودیتونو تابع دی.</small>
 </section>
-</main>
+</main><footer>ZERO BOOK ENGINE · AI Edition</footer>
 <script>
 const $=id=>document.getElementById(id);
-let found=[], chapterTitles=[];
-const titles={
-ps:["د موضوع پېژندنه او بنسټیز مفاهیم","تاریخي شالید او پرمختګ","نظري چوکاټ او علمي لیدلوري","د څېړنې میتود او د معلوماتو سرچینې","اوسنی وضعیت او شواهد","اصلي ستونزې او د لاملونو تحلیل","اقتصادي او ټولنیز اغېز","حقوقي، اداري او پالیسۍ اړخونه","نړیوالې تجربې او مقایسه","د افغانستان/سیمې ځانګړی تحلیل","د حللارو علمي ارزونه","عملي ستراتیژي او تطبیقي پلان","د خطرونو او محدودیتونو ارزونه","بحث او د موندنو تفسیر","پایلې او راتلونکې څېړنې"],
-fa:["معرفی موضوع و مفاهیم بنیادی","پیشینه تاریخی و روند تحول","چارچوب نظری و دیدگاه‌های علمی","روش تحقیق و منابع اطلاعات","وضعیت کنونی و شواهد","چالش‌های اصلی و تحلیل عوامل","پیامدهای اقتصادی و اجتماعی","ابعاد حقوقی، اداری و سیاست‌گذاری","تجربه‌های جهانی و مقایسه","تحلیل ویژه افغانستان/منطقه","ارزیابی علمی راهکارها","راهبرد عملی و برنامه تطبیق","ارزیابی خطرها و محدودیت‌ها","بحث و تفسیر یافته‌ها","نتیجه‌ها و پژوهش‌های آینده"],
-en:["Topic Overview and Core Concepts","Historical Background and Development","Theoretical Framework and Scholarly Perspectives","Research Methodology and Data Sources","Current Situation and Evidence","Major Challenges and Root-Cause Analysis","Economic and Social Impacts","Legal, Institutional and Policy Dimensions","International Experiences and Comparison","Country/Regional Case Analysis","Evidence-Based Evaluation of Solutions","Practical Strategy and Implementation Plan","Risks, Limitations and Uncertainties","Discussion and Interpretation of Findings","Conclusions and Future Research"]
+let found=[];
+const templates={
+ ps:["سریزه","د موضوع پېژندنه او بنسټیز مفاهیم","تاریخي شالید او پرمختګ","نظري چوکاټ او علمي لیدلوري","د څېړنې میتود او د معلوماتو سرچینې","اوسنی وضعیت او شواهد","اصلي ستونزې او د لاملونو تحلیل","اقتصادي او ټولنیز اغېز","حقوقي، اداري او پالیسۍ اړخونه","نړیوالې تجربې او مقایسه","د افغانستان/سیمې ځانګړی تحلیل","د حللارو علمي ارزونه","عملي ستراتیژي او تطبیقي پلان","بحث، پایلې او سپارښتنې","ماخذونه او ضمیمې"],
+ fa:["مقدمه","معرفی موضوع و مفاهیم بنیادی","پیشینه تاریخی و روند تحول","چارچوب نظری و دیدگاه‌های علمی","روش تحقیق و منابع اطلاعات","وضعیت کنونی و شواهد","چالش‌های اصلی و تحلیل عوامل","پیامدهای اقتصادی و اجتماعی","ابعاد حقوقی، اداری و سیاست‌گذاری","تجربه‌های جهانی و مقایسه","تحلیل ویژه افغانستان/منطقه","ارزیابی علمی راه‌حل‌ها","راهبرد عملی و برنامه تطبیق","بحث، نتیجه‌گیری و پیشنهادها","منابع و ضمایم"],
+ en:["Introduction","Topic overview and core concepts","Historical background and development","Theoretical framework and scholarly perspectives","Research methods and information sources","Current situation and evidence","Key challenges and causal analysis","Economic and social impact","Legal, administrative and policy dimensions","International experience and comparison","Afghanistan/regional analysis","Scientific evaluation of solutions","Implementation strategy and action plan","Discussion, conclusions and recommendations","References and appendices"]
 };
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function collect(){
- return {lang:$("lang").value,pages:$("pages").value,topic:$("topic").value,audience:$("audience").value,author:$("author").value,date:$("date").value,abstract:$("abstract").value,intro:$("intro").value,conclusion:$("conclusion").value,references:$("references").value,chapterTitles,chapterTexts:[...document.querySelectorAll(".chapterInput")].map(x=>x.value)};
-}
-function save(silent=false){
- try{localStorage.setItem("zbe_project_v2",JSON.stringify(collect()));if(!silent)$("status").textContent="پروژه په همدې موبایل او براوزر کې خوندي شوه."}
- catch(e){$("status").textContent="ذخیره ناکامه شوه؛ ښايي د براوزر حافظه ډکه وي. بیک‌اپ ښکته کړئ."}
- updateCount();
-}
-function renderChapters(texts=[]){
- $("chapters").innerHTML="";
- chapterTitles.forEach((t,i)=>{
-  const d=document.createElement("div");d.className="chapter";
-  d.innerHTML=`<h3>${esc(($("lang").value==="en"?"Chapter ":"فصل ")+(i+1)+": "+t)}</h3><p class="muted">د فصل د لیکلو لارښود: تعریفونه، شواهد او شمېرې، د سرچینو پرتله، بېلګې، انتقادي تحلیل، لنډیز او د فصل حوالې شاملې کړئ.</p><textarea class="chapterInput" aria-label="Chapter ${i+1}" placeholder="د دې فصل بشپړ متن دلته ولیکئ...">${esc(texts[i]||"")}</textarea><div class="printText" style="display:none"></div>`;
-  $("chapters").appendChild(d);
-  d.querySelector("textarea").addEventListener("input",()=>{d.querySelector(".printText").textContent=d.querySelector("textarea").value;save(true)});
- });
- updateCount();
-}
-function updateCount(){
- const text=[$("abstract").value,$("intro").value,$("conclusion").value,$("references").value,...[...document.querySelectorAll(".chapterInput")].map(x=>x.value)].join(" ");
- const words=(text.match(/[\p{L}\p{N}]+/gu)||[]).length;
- $("wordCount").textContent="د متن اټکلي شمېر: "+words.toLocaleString()+" کلمې · د ۲۵۰ کلمو/مخ پر بنسټ شاوخوا "+Math.ceil(words/250)+" مخونه (د چاپ له تنظیماتو سره بدلېږي)";
-}
-$("outline").onclick=()=>{
- if(!$("topic").value.trim()){$("status").textContent="لومړی د کتاب موضوع ولیکئ.";return}
- chapterTitles=titles[$("lang").value];renderChapters();
- $("outlineView").textContent="د کتاب موضوع: "+$("topic").value+" · هدف: "+$("pages").value+" مخونه · "+chapterTitles.length+" تفصیلي فصلونه. هر فصل په لاندې برخه کې بشپړ کړئ.";
- $("status").textContent="د ۱۵ فصلونو تفصیلي جوړښت جوړ شو. اوس د هر فصل متن ولیکئ؛ بدلونونه په اوتومات ډول خوندي کېږي.";
- save(true);
-};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("discover").onclick=async()=>{
  const q=$("topic").value.trim();if(!q){$("status").textContent="مهرباني وکړئ موضوع ولیکئ.";return}
  $("discover").disabled=true;$("status").textContent="علمي سرچینې لټول کېږي…";
- try{
- const r=await fetch("https://api.openalex.org/works?search="+encodeURIComponent(q)+"&per-page=20&sort=relevance_score:desc");
- if(!r.ok)throw Error("API "+r.status);const j=await r.json();found=j.results||[];
- $("sources").innerHTML=found.length?found.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.title||"Untitled")}</b><br><small>${x.publication_year||"کال نامعلوم"} · ${esc((x.authorships||[]).slice(0,3).map(a=>a.author?.display_name||"").join(", "))}</small><br>${x.doi?`<a href="https://doi.org/${esc(x.doi.replace("https://doi.org/",""))}" target="_blank" rel="noopener">DOI</a> · `:""}<a href="${esc(x.id||"#")}" target="_blank" rel="noopener">OpenAlex record</a></div>`).join(""):"هیڅ پایله ونه موندل شوه.";
- $("status").textContent="د OpenAlex "+found.length+" علمي ریکارډونه وموندل شول. دا metadata دي؛ بشپړ متن، اعتبار او حوالې باید جلا تایید شي.";
- }catch(e){$("status").textContent="د سرچینو لټون ناکام شو. انټرنېټ وګورئ او بیا هڅه وکړئ."}
- $("discover").disabled=false;
+ try{const u="https://api.openalex.org/works?search="+encodeURIComponent(q)+"&per-page=15&sort=relevance_score:desc";const r=await fetch(u);if(!r.ok)throw Error("API "+r.status);const j=await r.json();found=j.results||[];
+ $("sources").innerHTML=found.length?found.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.title||"Untitled")}</b><br><small>${x.publication_year||"کال نامعلوم"} · ${(x.authorships||[]).slice(0,3).map(a=>a.author?.display_name||"").join(", ")}</small><br>${x.doi?`<a href="https://doi.org/${esc(x.doi.replace("https://doi.org/",""))}" target="_blank" rel="noopener">DOI</a>`:""} <a href="${esc(x.id||"#")}" target="_blank" rel="noopener">OpenAlex record</a></div>`).join(""):"هیڅ پایله ونه موندل شوه.";
+ $("status").textContent="پایله: "+found.length+" علمي ریکارډونه. اصلي متن او اعتبار یې جلا تایید کړئ.";
+ }catch(e){$("status").textContent="د سرچینو لټون ناکام شو. انټرنېټ وګورئ. ("+e.message+")"}$("discover").disabled=false;
 };
-["abstract","intro","conclusion","references","topic","audience","author","date","lang","pages"].forEach(id=>$(id).addEventListener("input",()=>save(true)));
-$("save").onclick=()=>save(false);
-$("restore").onclick=()=>{
- try{
- const p=JSON.parse(localStorage.getItem("zbe_project_v2")||"null");
- if(!p){$("status").textContent="په دې براوزر کې خوندي شوې پروژه ونه موندل شوه.";return}
- ["lang","pages","topic","audience","author","date","abstract","intro","conclusion","references"].forEach(k=>{if(p[k]!==undefined)$(k).value=p[k]});
- chapterTitles=p.chapterTitles||[];renderChapters(p.chapterTexts||[]);
- $("outlineView").textContent="خوندي شوې مسوده بېرته پرانیستل شوه.";
- $("status").textContent="پروژه بېرته پرانیستل شوه.";
- }catch(e){$("status").textContent="خوندي شوې پروژه پرانیستل نه شوه."}
+$("outline").onclick=()=>{
+ const q=$("topic").value.trim();if(!q){$("status").textContent="لومړی موضوع ولیکئ.";return}
+ const lang=$("lang").value,chapters=templates[lang],pages=Number($("pages").value),audience=$("audience").value||"عمومي لوستونکي";
+ const per=Math.floor((pages-20)/chapters.length);
+ let t=(lang==="en"?"Book project: ":lang==="fa"?"پروژه کتاب: ":"د کتاب پروژه: ")+q+"\n"+(lang==="en"?"Target pages: ":lang==="fa"?"صفحات هدف: ":"هدف مخونه: ")+pages+"\n"+(lang==="en"?"Audience: ":lang==="fa"?"مخاطبان: ":"لوستونکي: ")+audience+"\n\n";
+ chapters.forEach((c,i)=>t+=(lang==="en"?"Chapter ":"فصل ")+(i+1)+": "+c+" — "+per+" pages (approx.)\n");
+ $("output").textContent=t;$("chapterTitle").value=chapters[0];$("status").textContent="د ۱۵ برخو جوړښت جوړ شو. د فصلونو لیکل جلا ترسره کېږي.";
 };
-$("pdf").onclick=()=>{
- if(!chapterTitles.length){$("status").textContent="لومړی د کتاب جوړښت جوړ کړئ.";return}
- $("printTitle").textContent=$("topic").value;
- $("printMeta").textContent="لیکوال: "+$("author").value+" · کال: "+$("date").value+" · ژبه: "+$("lang").value;
- $("pAbstract").textContent=$("abstract").value;$("pIntro").textContent=$("intro").value;
- $("pConclusion").textContent=$("conclusion").value;$("pReferences").textContent=$("references").value;
- $("printChapters").innerHTML="";
- [...document.querySelectorAll(".chapter")].forEach((d,i)=>{
-  const sec=document.createElement("section");sec.className="chapter";
-  const h=document.createElement("h2");h.textContent="فصل "+(i+1)+": "+chapterTitles[i];
-  const p=document.createElement("div");p.style.whiteSpace="pre-wrap";p.textContent=d.querySelector("textarea").value;
-  sec.append(h,p);$("printChapters").appendChild(sec);
- });
- window.print();
+$("generate").onclick=async()=>{
+ const url=$("workerUrl").value.trim().replace(/\/+$/,""),topic=$("topic").value.trim(),title=$("chapterTitle").value.trim();
+ if(!url||!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(url)){ $("aiStatus").textContent="د Cloudflare Worker بشپړه پته ولیکئ؛ بېلګه: https://name.account.workers.dev";return}
+ if(!topic||!title){$("aiStatus").textContent="د کتاب موضوع او د فصل سرلیک دواړه اړین دي.";return}
+ $("generate").disabled=true;$("aiStatus").textContent="AI فصل لیکي؛ لږ انتظار وکړئ…";
+ try{const r=await fetch(url+"/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic,title,language:$("lang").value,audience:$("audience").value,pages:Number($("pages").value),notes:$("chapterNotes").value})});
+ const data=await r.json();if(!r.ok)throw Error(data.error||"HTTP "+r.status);
+ $("chapterText").value=data.text||"";$("aiStatus").textContent="د فصل مسوده تولید شوه. متن ولولئ، سم یې کړئ او خوندي یې کړئ.";
+ }catch(e){$("aiStatus").textContent="د AI غوښتنه ناکامه شوه: "+e.message} $("generate").disabled=false;
 };
-$("backup").onclick=()=>{
- save(true);const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="zero-book-engine-backup.json";a.click();URL.revokeObjectURL(a.href);
-};
-$("approve").onclick=()=>{
- const ok=[...document.querySelectorAll(".qa")].every(x=>x.checked);
- $("approval").textContent=ok?"ټولې ارزونې نښه شوې؛ دا یوازې داخلي منظوري ده، اتومات خپرونه نه ترسره کوي.":"مهرباني وکړئ د کیفیت ټول موارد وارزوئ.";
-};
+$("saveChapter").onclick=()=>{const key="zbe_chapter_"+$("chapterTitle").value.trim();if(!key.endsWith("_")){localStorage.setItem(key,$("chapterText").value);$("aiStatus").textContent="فصل په همدې موبایل/براوزر کې خوندي شو."}};
+$("exportText").onclick=async()=>{try{await navigator.clipboard.writeText($("chapterText").value);$("aiStatus").textContent="متن کاپي شو."}catch(e){$("chapterText").focus();$("chapterText").select();$("aiStatus").textContent="متن انتخاب شو؛ د موبایل Copy وکاروئ."}};
+$("save").onclick=()=>{localStorage.setItem("zbe_project",JSON.stringify({topic:$("topic").value,lang:$("lang").value,pages:$("pages").value,audience:$("audience").value,output:$("output").textContent,workerUrl:$("workerUrl").value,chapterTitle:$("chapterTitle").value,chapterText:$("chapterText").value}));$("status").textContent="پروژه په همدې براوزر کې خوندي شوه."};
+$("pdf").onclick=()=>window.print();
+$("backup").onclick=()=>{const data={topic:$("topic").value,language:$("lang").value,pages:$("pages").value,audience:$("audience").value,outline:$("output").textContent,chapterTitle:$("chapterTitle").value,chapterText:$("chapterText").value};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="zero-book-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("approve").onclick=()=>{const all=[...document.querySelectorAll(".qa")].every(x=>x.checked);$("approval").textContent=all?"ټولې ارزونې نښه شوې؛ دا داخلي منظوري ده، اتومات خپرونه نه ده.":"مهرباني وکړئ د کیفیت ټول موارد وارزوئ."};
+try{const p=JSON.parse(localStorage.getItem("zbe_project")||"null");if(p){$("topic").value=p.topic||"";$("lang").value=p.lang||"ps";$("pages").value=p.pages||"180";$("audience").value=p.audience||"";$("output").textContent=p.output||"";$("workerUrl").value=p.workerUrl||"";$("chapterTitle").value=p.chapterTitle||"";$("chapterText").value=p.chapterText||""}}catch(e){}
 </script>
 </body></html>
